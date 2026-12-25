@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 
 interface RevealProps {
   children: ReactNode
@@ -16,14 +16,14 @@ export function Reveal({
   const ref = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(immediate)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (immediate) return
     const el = ref.current
     if (!el) return
 
-    // Reveal immediately if already inside or above the viewport on route mount
+    // Check synchronously before first paint so route switches open instantaneously
     const rect = el.getBoundingClientRect()
-    if (rect.top < window.innerHeight + 60) {
+    if (rect.top < window.innerHeight + 80) {
       setVisible(true)
       return
     }
