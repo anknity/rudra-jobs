@@ -12,7 +12,7 @@ export function Footer({ onOpenLegal }: FooterProps) {
     <footer className="site-footer">
       <div className="container footer-inner">
         <div className="footer-grid">
-          <div>
+          <div className="footer-brand-col">
             <BrandLogo light subtitle={COMPANY_INFO.legalUnitLine} />
             <p className="footer-tagline">{COMPANY_INFO.footerTagline}</p>
             <span className="footer-entity-pill">{COMPANY_INFO.coEntity}</span>
@@ -70,20 +70,25 @@ export function Footer({ onOpenLegal }: FooterProps) {
               </ul>
             </div>
 
-            <div className="footer-col">
-              <h4>Reach Us</h4>
+            <div className="footer-col footer-col--address">
+              <h4>Address &amp; Contact</h4>
               <ul>
                 <li className="footer-contact-line">
-                  <strong>{COMPANY_INFO.contactPerson}:</strong>{' '}
+                  <strong>Direct Contact:</strong> {COMPANY_INFO.contactPerson} —{' '}
                   <a href={COMPANY_INFO.phoneHref}>{COMPANY_INFO.phoneDisplay}</a>
                 </li>
                 <li className="footer-contact-line">
-                  <a href={`mailto:${COMPANY_INFO.email}`}>{COMPANY_INFO.email}</a>
+                  <strong>Email:</strong>{' '}
+                  <a className="footer-email" href={`mailto:${COMPANY_INFO.email}`}>
+                    {COMPANY_INFO.email}
+                  </a>
                 </li>
                 <li className="footer-contact-line">
-                  <strong>Hours:</strong> {COMPANY_INFO.officeHoursShort}
+                  <strong>Office Hours:</strong> {COMPANY_INFO.officeHours}
                 </li>
-                <li className="footer-contact-line">{COMPANY_INFO.addressShort}</li>
+                <li className="footer-contact-line">
+                  <strong>Address:</strong> {COMPANY_INFO.address}
+                </li>
               </ul>
             </div>
           </div>

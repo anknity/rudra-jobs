@@ -1,5 +1,4 @@
-import { COMPANY_INFO, HERO_MARQUEE_ITEMS } from '../data/siteData'
-import { StarIcon } from './Icons'
+import { HERO_MARQUEE_ITEMS } from '../data/siteData'
 import { RollButton } from './RollButton'
 
 export function Hero() {
@@ -8,8 +7,8 @@ export function Hero() {
       <div className="container">
         <div className="hero-copy">
           <div className="eyebrow-pill">
-            <span className="eyebrow-icon">
-              <StarIcon size={12} />
+            <span className="eyebrow-icon eyebrow-icon--logo">
+              <img src="/assets/rudra-logo-mark.png" alt="" aria-hidden="true" />
             </span>
             <span>Rudra Regular Job Services OPC Pvt. Ltd.</span>
           </div>
@@ -32,16 +31,6 @@ export function Hero() {
           <div className="hero-cta-row">
             <RollButton to="/contact" label="Hire Manpower" variant="dark" />
             <RollButton to="/services" label="Explore Services" variant="outline" />
-          </div>
-
-          <div className="hero-quick-meta">
-            <span>Office Hours: {COMPANY_INFO.officeHours}</span>
-            <span className="dot" aria-hidden="true" />
-            <span>
-              Direct Contact: {COMPANY_INFO.contactPerson} — {COMPANY_INFO.phoneDisplay}
-            </span>
-            <span className="dot" aria-hidden="true" />
-            <span>Pin Code: {COMPANY_INFO.pinCode}</span>
           </div>
         </div>
       </div>
